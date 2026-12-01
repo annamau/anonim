@@ -53,7 +53,7 @@ jobs:
             $vcpkg = Join-Path $env:VCPKG_INSTALLATION_ROOT 'vcpkg.exe'
             $packages = Join-Path $env:RUNNER_TEMP 'anonim-vcpkg-installed'
             $env:VCPKG_DISABLE_METRICS = '1'
-            & $vcpkg install tesseract:x64-windows "--x-install-root=$packages" --clean-after-build
+            & $vcpkg install 'tesseract[core]:x64-windows' "--x-install-root=$packages" --clean-after-build
             if ($LASTEXITCODE -ne 0) { throw 'The vcpkg Tesseract build failed' }
             $triplet = Join-Path $packages 'x64-windows'
             $ocrFolder = New-Item -Force -ItemType Directory deliverables/desktop/input-ocr
