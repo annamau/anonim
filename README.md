@@ -1,11 +1,12 @@
-# Anonim desktop
+# Anonim
 
-Anonim reviews and redacts PDFs locally using the bundled Lite engine and Spanish OCR. Client documents and test exports stay outside this repository.
+Anonim helps you review and redact sensitive information in PDFs on your computer. Lite, Spanish and English OCR, and the desktop runtime are bundled in the Windows installer. Review the suggested areas on every page before saving a verified copy.
 
-## Windows installer
+- [Downloads and illustrated guide](https://halconia.es/anonim/#guia)
+- [Windows x64 installer and corresponding source](https://github.com/annamau/anonim/releases/tag/v0.1.0)
+- [Desktop build and test instructions](desktop/README.md)
+- [Windows 0.1.0 build inputs and source](build-inputs/windows-0.1.0.md)
 
-Run the **Native desktop build** workflow on GitHub Actions. Supply a Microsoft fixed-version WebView2 x64 CAB URL and its SHA-256. The workflow builds Tesseract x64 with vcpkg by default. A checksum-verified Tesseract binary ZIP is optional.
+## License
 
-A successful run uploads the Windows setup executable, its SHA-256, the bundled resource self-test, and the installed-app smoke result. The smoke installs into a temporary directory, starts the bundled WebView2 runtime, tests verified PDF export with a fictional document, and uninstalls the app.
-
-See [desktop build details](desktop/README.md) for other build commands and third-party notices.
+Anonim source and build scripts are available under the GNU Affero General Public License, version 3. See [LICENSE](LICENSE). Third-party components retain their respective licenses. The installer includes third-party notices. The release page provides source, build inputs, and checksums for the tested installer.

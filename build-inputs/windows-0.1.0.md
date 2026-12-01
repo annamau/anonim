@@ -1,0 +1,17 @@
+# Windows x64 0.1.0 source and build inputs
+
+The released installer is the exact unsigned executable from [Windows build 46660351418](https://github.com/annamau/anonim/actions/runs/46660351418), built at `f5cc30e647ef529d0b29b0965d5cfec19bd83e54`. The release tag adds the license and build provenance. The shipped application source is unchanged. The workflow built and ran the bundled probes, installed Anonim, verified the included WebView2 runtime, exported a two-page fictional PDF with Lite, and uninstalled. The release includes the machine-readable test reports and SHA-256 checksums.
+
+## Build and installation
+
+Use the [Windows build instructions](../desktop/README.md) and [workflow](../.github/workflows/desktop.yml). The build used GitHub's [Windows Server 2022 runner image 20261123.376.1](https://github.com/actions/runner-images/releases/tag/win22%2F20261123.376), Python 3.12.10 x64 and its bundled Inno Setup. To use the recorded Python versions, install with `python -m pip install -c build-inputs/windows-0.1.0-python-constraints.txt -r desktop/requirements-build.txt pytest`. The constraints list records the packages resolved by pip. Package-specific instructions and source are available from the versioned project records at `https://pypi.org/project/<package>/<version>/`. The Spanish spaCy model is in the pinned release listed in the [Lite requirements](../prototipo/requirements-lite.txt).
+
+The release includes the exact [PyMuPDF 1.28.2 source distribution](https://pypi.org/project/PyMuPDF/1.28.2/#files). It contains the PyMuPDF build scripts and the bundled MuPDF source archive `mupdf.tgz`. Both are distributed under their GNU AGPL terms. The application build uses the public PyMuPDF wheel; see `setup.py` in the source distribution to build it from source.
+
+## Native inputs
+
+- OCR is built from [Tesseract 5.5.4](https://github.com/tesseract-ocr/tesseract/tree/5.5.4) by [Microsoft vcpkg](https://github.com/microsoft/vcpkg/tree/master/ports/tesseract) using `tesseract[core]:x64-windows` with no curl or archive support. The installer contains the vendored English and Spanish trained data and their license.
+- The [passing build log](https://github.com/annamau/anonim/actions/runs/46660351418) records vcpkg's resolved ports, source URLs and build steps. The packaged native dependencies were giflib 6.1.3, libjpeg-turbo 3.2.1, zlib 1.4, libpng 1.6.59, libwebp 1.6.0, OpenJPEG 2.5.4, liblzma 5.8.4, libtiff 4.7.2 and Leptonica 1.87.0. Their source recipes and patches are maintained in the public [vcpkg ports](https://github.com/microsoft/vcpkg/tree/master/ports).
+- The separate [Microsoft WebView2 Fixed Version x64 runtime](https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/distribution#the-fixed-version-distribution-mode) is redistributed under Microsoft’s terms. Build input was Fixed Version 158.0.4370.45 x64. The workflow requires the exact CAB URL and SHA-256. [Microsoft CAB](https://msedge.sf.dl.delivery.mp.microsoft.com/filestreamingservice/files/4fe269a2-de5a-488b-b6a0-9d9a42d641b8/Microsoft.WebView2.FixedVersionRuntime.158.0.4370.45.x64.cab) (`a7d41bc8b51f5594130113c8e218742a2762fbc74c4ee4c2a4e59b9ec172aff5`).
+
+The repository provides the application’s source and scripts for generating, installing, and running the software. The verified checksum identifies the distributed binary. A rebuild with a different runner image or version of an upstream tool can produce different bytes.
