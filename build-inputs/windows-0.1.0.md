@@ -6,7 +6,7 @@ The released installer is the exact unsigned executable from [Windows build 4666
 
 Use the [Windows build instructions](../desktop/README.md) and [workflow](../.github/workflows/desktop.yml). The build used GitHub's [Windows Server 2022 runner image 20261123.376.1](https://github.com/actions/runner-images/releases/tag/win22%2F20261123.376), Python 3.12.10 x64 and its bundled Inno Setup. To use the recorded Python versions, install with `python -m pip install -c build-inputs/windows-0.1.0-python-constraints.txt -r desktop/requirements-build.txt pytest`. The constraints list records the packages resolved by pip. Package-specific instructions and source are available from the versioned project records at `https://pypi.org/project/<package>/<version>/`. The Spanish spaCy model is in the pinned release listed in the [Lite requirements](../prototipo/requirements-lite.txt).
 
-The release includes the exact [PyMuPDF 1.28.2 source distribution](https://pypi.org/project/PyMuPDF/1.28.2/#files). It contains the PyMuPDF build scripts and the bundled MuPDF source archive `mupdf.tgz`. Both are distributed under their GNU AGPL terms. The application build uses the public PyMuPDF wheel; see `setup.py` in the source distribution to build it from source.
+The release includes the exact [PyMuPDF 1.28.2 source distribution](https://pypi.org/project/PyMuPDF/1.28.2/#files). It contains the PyMuPDF build scripts. The release also includes the separate [MuPDF 1.28.2 source archive](https://mupdf.com/downloads/archive/mupdf-1.28.2-source.tar.gz) referenced by the PyMuPDF setup script. Both are distributed under their GNU AGPL terms. The application build uses the public PyMuPDF wheel; see `setup.py` in the source distribution to build it from source.
 
 ## Native inputs
 
