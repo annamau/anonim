@@ -1,0 +1,6 @@
+spacy==3.8.18
+presidio-analyzer==2.2.365
+psutil==7.2.2
+es-core-news-sm @ https://github.com/explosion/spacy-models/releases/download/es_core_news_sm-3.8.0/es_core_news_sm-3.8.0-py3-none-any.whl
+numpy==2.4.6
+preshed==3.0.13

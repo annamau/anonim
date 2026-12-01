@@ -1,0 +1,1 @@
+"""AFIM local pilot application."""

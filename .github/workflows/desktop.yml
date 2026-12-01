@@ -1,0 +1,140 @@
+name: Native desktop build
+on:
+  workflow_dispatch:
+    inputs:
+      tesseract_zip_url:
+        description: 'Optional Windows x64 Tesseract ZIP URL. Defaults to building with vcpkg.'
+        required: false
+      tesseract_sha256:
+        description: 'Expected SHA-256 when supplying a Tesseract ZIP'
+        required: false
+      webview2_cab_url:
+        description: 'Microsoft fixed-version Windows x64 WebView2 CAB URL'
+        required: true
+      webview2_sha256:
+        description: 'Expected SHA-256 of the WebView2 CAB'
+        required: true
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: x64
+      - run: python -m pip install -r desktop/requirements-build.txt pytest
+      - name: Test worker and resource contracts
+        run: python -m pytest tests/desktop -q
+      - name: Verify and extract offline resources
+        shell: pwsh
+        env:
+          OCR_URL: ${{ inputs.tesseract_zip_url }}
+          OCR_SHA: ${{ inputs.tesseract_sha256 }}
+          WEBVIEW_URL: ${{ inputs.webview2_cab_url }}
+          WEBVIEW_SHA: ${{ inputs.webview2_sha256 }}
+        run: |
+          New-Item -ItemType Directory -Force deliverables/desktop | Out-Null
+          Invoke-WebRequest -Uri $env:WEBVIEW_URL -OutFile deliverables/desktop/webview2.cab
+          if ((Get-FileHash deliverables/desktop/webview2.cab -Algorithm SHA256).Hash -ne $env:WEBVIEW_SHA) { throw 'WebView2 hash mismatch' }
+          New-Item -ItemType Directory -Force deliverables/desktop/input-webview | Out-Null
+          & expand.exe deliverables/desktop/webview2.cab -F:* deliverables/desktop/input-webview
+          if ($LASTEXITCODE -ne 0) { throw 'WebView2 extraction failed' }
+
+          if ($env:OCR_URL -or $env:OCR_SHA) {
+            if (!$env:OCR_URL -or !$env:OCR_SHA) { throw 'A custom Tesseract ZIP requires both a URL and SHA-256' }
+            Invoke-WebRequest -Uri $env:OCR_URL -OutFile deliverables/desktop/tesseract.zip
+            if ((Get-FileHash deliverables/desktop/tesseract.zip -Algorithm SHA256).Hash -ne $env:OCR_SHA) { throw 'Tesseract hash mismatch' }
+            Expand-Archive deliverables/desktop/tesseract.zip deliverables/desktop/input-ocr
+          } else {
+            $vcpkg = Join-Path $env:VCPKG_INSTALLATION_ROOT 'vcpkg.exe'
+            $packages = Join-Path $env:RUNNER_TEMP 'anonim-vcpkg-installed'
+            $env:VCPKG_DISABLE_METRICS = '1'
+            & $vcpkg install tesseract:x64-windows "--x-install-root=$packages" --clean-after-build
+            if ($LASTEXITCODE -ne 0) { throw 'The vcpkg Tesseract build failed' }
+            $triplet = Join-Path $packages 'x64-windows'
+            $ocrFolder = New-Item -Force -ItemType Directory deliverables/desktop/input-ocr
+            $notices = New-Item -Force -ItemType Directory (Join-Path $ocrFolder.FullName 'notices')
+            Copy-Item (Join-Path $triplet 'tools/tesseract/tesseract.exe') $ocrFolder.FullName
+            Copy-Item (Join-Path $triplet 'bin/*.dll') $ocrFolder.FullName
+            Copy-Item -Recurse build-inputs/tessdata $ocrFolder.FullName
+            Get-ChildItem (Join-Path $triplet 'share') -Directory | ForEach-Object {
+              $copyright = Join-Path $_.FullName 'copyright'
+              if (Test-Path $copyright) { Copy-Item $copyright (Join-Path $notices.FullName "$($_.Name)-COPYRIGHT.txt") }
+            }
+          }
+      - name: Build native executable and run bundled OCR and Lite probes
+        shell: pwsh
+        run: |
+          $ocr = (Get-ChildItem deliverables/desktop/input-ocr -Recurse -Filter tesseract.exe | Select-Object -First 1).FullName
+          $webview = (Get-ChildItem deliverables/desktop/input-webview -Recurse -Filter msedgewebview2.exe | Select-Object -First 1).Directory.FullName
+          if (!$ocr -or !$webview) { throw 'Missing native resource binaries' }
+          python desktop/build.py --tesseract $ocr --tessdata (Join-Path (Split-Path $ocr) tessdata) --webview2 $webview
+          if ($LASTEXITCODE -ne 0) { throw 'Native build or bundled probe failed' }
+      - name: Compile offline installer
+        shell: pwsh
+        run: |
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" desktop/windows.iss
+          if ($LASTEXITCODE -ne 0) { throw 'Installer compilation failed' }
+      - name: Install, export a fictional case, and uninstall
+        shell: pwsh
+        run: |
+          $artifacts = Join-Path $PWD 'deliverables/desktop'
+          $installer = Join-Path $artifacts 'Anonim-Windows-x64-Setup.exe'
+          $location = Join-Path $env:RUNNER_TEMP "Anonim smoke $([guid]::NewGuid())"
+          $startup = Join-Path $location 'startup.json'
+          $installed = Join-Path $location 'App'
+          $executable = Join-Path $installed 'Anonim.exe'
+          $log = Join-Path $artifacts 'windows-install.log'
+          New-Item -ItemType Directory -Path $location | Out-Null
+          $setup = Start-Process $installer -ArgumentList @('/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', '/SP-', "/DIR=`"$installed`"", "/LOG=`"$log`"") -PassThru
+          if (!$setup.WaitForExit(120000)) { $setup.Kill(); throw 'Installation exceeded two minutes' }
+          if ($setup.ExitCode -ne 0 -or !(Test-Path $executable)) { throw "Installation failed ($($setup.ExitCode))" }
+
+          $app = Start-Process $executable -ArgumentList @('--startup-report', "`"$startup`"") -PassThru
+          try {
+            $deadline = [DateTime]::UtcNow.AddSeconds(45)
+            while (!(Test-Path $startup) -and !$app.HasExited -and [DateTime]::UtcNow -lt $deadline) {
+              Start-Sleep -Milliseconds 250
+            }
+            if (!(Test-Path $startup) -or $app.HasExited) { throw 'The installed app did not start' }
+            $deadline = [DateTime]::UtcNow.AddSeconds(30)
+            do {
+              $webview = Get-CimInstance Win32_Process -Filter "Name = 'msedgewebview2.exe'" |
+                Where-Object { $_.ExecutablePath -and $_.ExecutablePath.StartsWith("$installed\", [StringComparison]::OrdinalIgnoreCase) }
+              if (!$webview) { Start-Sleep -Milliseconds 250 }
+            } until ($webview -or $app.HasExited -or [DateTime]::UtcNow -ge $deadline)
+            if (!$webview) { throw 'The installed app did not load its bundled WebView2 runtime' }
+            python tests/desktop/installed_smoke.py --startup "$startup" --report (Join-Path $artifacts 'windows-install-test.json')
+            if ($LASTEXITCODE -ne 0) { throw 'The installed app failed the PDF workflow' }
+          } finally {
+            if (!$app.HasExited) {
+              $null = $app.CloseMainWindow()
+              if (!$app.WaitForExit(12000)) { $app.Kill(); throw 'The installed app did not close normally' }
+            }
+          }
+          if ($app.ExitCode -ne 0) { throw "The installed app exited with code $($app.ExitCode)" }
+          $uninstaller = Join-Path $installed 'unins000.exe'
+          $remove = Start-Process $uninstaller -ArgumentList @('/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART') -PassThru
+          if (!$remove.WaitForExit(120000)) { $remove.Kill(); throw 'Uninstall exceeded two minutes' }
+          if ($remove.ExitCode -ne 0 -or (Test-Path $executable)) { throw "Uninstall failed ($($remove.ExitCode))" }
+          (Get-FileHash $installer -Algorithm SHA256).Hash.ToLowerInvariant() + '  Anonim-Windows-x64-Setup.exe' |
+            Set-Content (Join-Path $artifacts 'SHA256SUMS.txt') -Encoding ascii
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Anonim-Windows-x64
+          if-no-files-found: error
+          path: |
+            deliverables/desktop/Anonim-Windows-x64-Setup.exe
+            deliverables/desktop/SHA256SUMS.txt
+            deliverables/desktop/self-test.json
+            deliverables/desktop/windows-install-test.json
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: Anonim-Windows-install-log
+          if-no-files-found: ignore
+          path: deliverables/desktop/windows-install.log

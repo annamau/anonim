@@ -1,0 +1,7 @@
+-r ../prototipo/requirements.txt
+-r ../prototipo/requirements-lite.txt
+pywebview==6.2.1
+PyInstaller==6.22.3
+pyinstaller-hooks-contrib==2026.10
+cmake==4.4.5; sys_platform == "darwin"
+ninja==1.13.2; sys_platform == "darwin"
