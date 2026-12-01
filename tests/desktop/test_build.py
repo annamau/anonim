@@ -1,5 +1,6 @@
 import os
 from pathlib import Path
+import stat
 import tempfile
 import unittest
 
@@ -19,6 +20,7 @@ class BuildTests(unittest.TestCase):
             self.assertEqual(target.read_bytes(), b'new')
             self.assertTrue(os.access(target, os.X_OK))
             self.assertEqual(source.read_bytes(), b'new')
+            self.assertFalse(source.stat().st_mode & stat.S_IWRITE)
 
 
 class ManifestTests(unittest.TestCase):

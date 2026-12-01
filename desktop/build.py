@@ -5,12 +5,22 @@ import json
 import os
 from pathlib import Path
 import shutil
+import stat
 import subprocess
 import sys
 
 
 def stage_file(source, destination):
-    if destination.exists():
+    try:
+        destination.unlink(missing_ok=True)
+    except PermissionError:
+        if os.name != "nt" or destination.is_symlink() or destination.samefile(source):
+            raise
+        mode = destination.stat().st_mode
+        if not stat.S_ISREG(mode) or mode & stat.S_IWRITE:
+            raise
+        # Windows refuses to delete a file while its read-only attribute is set.
+        destination.chmod(mode | stat.S_IWRITE)
         destination.unlink()
     shutil.copy2(source, destination)
 

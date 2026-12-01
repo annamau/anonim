@@ -38,7 +38,9 @@ python desktop/build.py --tesseract C:\inputs\ocr\tesseract.exe --tessdata C:\in
 & 'C:\Program Files (x86)\Inno Setup 6\ISCC.exe' desktop/windows.iss
 ```
 
-The workflow `.github/workflows/desktop.yml` is manually dispatched and requires concrete resource URLs plus SHA-256 values, verifies both before extraction, runs bundled probes and builds a per-user offline installer. It has not been dispatched by this local task. No native Windows binary or installer is claimed without a recorded native run. A Windows build must also pass the actual native window/file/review/save flow before release.
+The [private GitHub workflow](https://github.com/annamau/anonim/actions/workflows/desktop.yml) is manually dispatched. It requires a Microsoft fixed-version WebView2 x64 CAB URL and SHA-256. It builds Tesseract x64 with vcpkg and uses the Spanish and English OCR data in the build snapshot. A Tesseract ZIP with its checksum can be supplied instead.
+
+The workflow builds the per-user offline installer and checks the installed executable. It verifies that the bundled WebView2 runtime is running, runs Lite and OCR on a fictional native and scanned document, downloads a verified PDF, and uninstalls the application. Successful runs upload the installer, its checksum, and machine-readable test reports. This GitHub test exercises the installed app through its loopback server. A native file picker and Save dialog walkthrough on the client's Windows version remains a separate check.
 
 ## Diagnostics and optional Specialist
 
