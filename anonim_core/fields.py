@@ -7,7 +7,7 @@ from .administrative import detect_administrative, model_value_allowed, referenc
 from .barcodes import MAX_CODES
 from .signatures import is_printed_signature_caption, signature_fields
 from .legal_context import public_legal_span, legal_recipient_span
-from .spanish_geography import postal_province_span
+from .spanish_geography import STREET, postal_province_span
 
 
 CATEGORIES = {"PERSONA", "EMPRESA", "DNI_NIF", "DIRECCION", "NSS", "CUENTA", "REFERENCIA", "CODIGO", "EMAIL", "TELEFONO", "OTRO"}
@@ -37,7 +37,6 @@ LABELS = [
     ("TELEFONO", r"TELEFONO|MOVIL|TEL[.]?"),
 ]
 LABEL_RE = re.compile(r"(?<!\w)(?:" + "|".join(f"(?P<L{i}>{pattern})" for i, (_, pattern) in enumerate(LABELS)) + r")(?!\w)\s*[:=]?\s*", re.I)
-STREET = re.compile(r"(?<!\w)(?:CALLE|C/|C\.|CL\.?|AVENIDA|AVDA\.?|AV\.|PLAZA|PZA\.?|PASEO|PSO\.?|CAMINO|CARRETERA|CTRA\.?|URBANIZACION|URB\.?|POLIGONO|RONDA|TRAVESIA|GLORIETA|PARTIDA)\s+", re.I)
 PUBLIC = re.compile(r"\b(?:AGENCIA\s+(?:ESTATAL|TRIBUTARIA)|TESORERIA\s+GENERAL|SEGURIDAD\s+SOCIAL|DIRECCION\s+GENERAL|MINISTERIO|CONSEJERIA|AYUNTAMIENTO|JUZGADO|TRIBUNAL|ADMINISTRACION\s+PUBLICA|COMUNIDAD\s+AUTONOMA|SERVICIO\s+PUBLICO)\b")
 FACT = re.compile(r"\b(?:FECHA|IMPORTE|TOTAL|BASE\s+IMPONIBLE|CUOTA|INTERESES|ARTICULO|CONFORME|FUNDAMENTOS|RESUELVE|ACUERDO|LEY|REAL\s+DECRETO|RECURSO|PLAZO|PERIODO|DEVENGO|PAGINA)\b|\d{1,2}\s*[/.-]\s*\d{1,2}\s*[/.-]\s*\d{2,4}|\d+[.,]\d{2}\s*(?:EUR|EUROS|€)", re.I)
 NAME_STOP = re.compile(r"\b(?:CON\s+(?:DNI|NIF|NIE|DOMICILIO)|EN\s+CALIDAD|A\s+EFECTOS|EXPONE|SOLICITA|MANIFIESTA|REPRESENTAD[OA]|DOMICILIO|FECHA|IMPORTE)\b", re.I)

@@ -7,7 +7,7 @@ import pymupdf as fitz
 from PIL import Image
 
 from .barcodes import detect_visual_codes
-from .ocr import recognise, review_status
+from .ocr import recognise_source, review_status
 from .signatures import find_signature_marks
 
 
@@ -80,7 +80,7 @@ def extract_page(page, tessdata=None, ocr_fn=None):
     if ocr_fn is None and (tessdata is None or not (Path(tessdata) / "spa.traineddata").is_file()):
         raise ValueError("Missing local Spanish OCR resource: spa.traineddata")
     pixmap = page.get_pixmap(dpi=DPI, alpha=False)
-    text, raw_words = (ocr_fn or recognise)(pixmap.tobytes("png"), tessdata, threads=1, timeout=60)
+    text, raw_words = (ocr_fn or recognise_source)(pixmap.tobytes("png"), tessdata, threads=1, timeout=60)
     words = []
     for index, raw in enumerate(raw_words):
         start, end = raw["start"], raw["end"]

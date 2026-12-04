@@ -15,7 +15,7 @@ def emit(event):
 def extract_file(args):
     import pymupdf
     from .document import extract_page, preflight_pdf
-    from .ocr import recognise
+    from .ocr import recognise_source
     total_bytes = 0
     with pymupdf.open(args.input) as document:
         if not document.is_pdf or document.needs_pass:
@@ -35,7 +35,7 @@ def extract_file(args):
                 with os.fdopen(descriptor, "wb") as handle:
                     handle.write(png)
                 image_hash.append(hashlib.sha256(png).hexdigest())
-                return recognise(png, tessdata, threads=threads, timeout=timeout)
+                return recognise_source(png, tessdata, threads=threads, timeout=timeout)
 
             record = extract_page(page, tessdata=args.tessdata, ocr_fn=ocr_and_store)
             if sum(len(channel["text"]) for channel in record["channels"].values()) > 1000000:

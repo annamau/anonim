@@ -15,6 +15,7 @@ from pypdf import PdfReader
 from pypdf.generic import ContentStream, NumberObject, FloatObject, IndirectObject
 
 from .ocr import recognise
+from .spanish_geography import numbered_street_key
 from .text import normalise_with_offsets, rule_spans
 
 
@@ -269,9 +270,10 @@ def _selected_needles(pages):
             if not region['selected']:
                 continue
             labels.add(_normalise(region['label']))
-            if region['category'].upper() not in CRITICAL:
-                continue
             value = region['value']
+            category = region['category'].upper()
+            if category not in CRITICAL and not (category == 'DIRECCION' and numbered_street_key(value)):
+                continue
             values = [value] + [value[span['start']:span['end']] for span in rule_spans(value)]
             needles.update(_normalise(value) for value in values if len(_normalise(value)) >= 8)
     return needles, labels

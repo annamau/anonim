@@ -8,6 +8,26 @@ import re
 from .text import fold_accents
 from .legal_context import COMPANY_SUFFIX, PRIVATE_LABEL, INVOICE
 
+STREET = re.compile(r"(?<!\w)(?:CALLE|C/|C\.|CL\.?|AVENIDA|AVDA\.?|AV\.|PLAZA|PZA\.?|PASEO|PSO\.?|CAMINO|CARRETERA|CTRA\.?|URBANIZACION|URB\.?|POLIGONO|RONDA|TRAVESIA|GLORIETA|PARTIDA)\s+", re.I)
+
+def numbered_street_key(value):
+    """Identify a street name plus house number, with an optional single-letter unit."""
+    line = fold_accents(value)
+    prefix = STREET.search(line)
+    if not prefix:
+        return None
+    words = re.findall(r"[A-Z0-9]+", line[prefix.end():])
+    for i, word in enumerate(words[:11]):
+        if not word.isalpha():
+            if i and re.fullmatch(r"[0-9]{1,5}[A-Z]?", word):
+                end = i + 1
+                if end < len(words) and re.fullmatch("[A-Z]", words[end]):
+                    end += 1
+                return (prefix[0].strip(), *words[:end])
+            break
+    return None
+
+
 PROVINCES = {
     '01':'Araba/Álava','02':'Albacete','03':'Alicante/Alacant','04':'Almería',
     '05':'Ávila','06':'Badajoz','07':'Balears, Illes','08':'Barcelona',
