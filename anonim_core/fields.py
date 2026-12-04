@@ -5,6 +5,7 @@ import re
 from .text import rule_spans, fold_accents as _fold
 from .administrative import detect_administrative, model_value_allowed, reference_value
 from .barcodes import MAX_CODES
+from .signatures import is_printed_signature_caption, signature_fields
 from .legal_context import public_legal_span, legal_recipient_span
 from .spanish_geography import postal_province_span
 
@@ -22,16 +23,17 @@ ALIASES = {
     "email": "EMAIL", "email_address": "EMAIL", "phone": "TELEFONO", "phone_number": "TELEFONO", "telephone": "TELEFONO",
 }
 LABELS = [
-    ("CODIGO", r"CODIGO\s+SEGURO\s+(?:DE\s+)?VERIFICACION|CODIGO\s+(?:DE\s+)?(?:VERIFICACION|NOTIFICACION|REMESA|CERTIFICADO)|CSV|CEA|HUELLA|REMESA|CERTIFICADO"),
+    ("CODIGO", r"CODIGO\s+SEGURO\s+(?:DE\s+)?VERIFICACION|CODIGO\s+(?:DE\s+)?(?:VERIFICACION|NOTIFICACION|REMESA|CERTIFICADO)|C?CSV|CEA|HUELLA|REMESA|CERTIFICADO"),
     ("REFERENCIA", r"REFERENCIA\s+(?:CATASTRAL|DEL\s+EXPEDIENTE|DE\s+(?:REGISTRO|TRANSFERENCIA)|PARA\s+EL\s+ESCRITO\s+DE\s+CONTESTACION)"
-                   r"|REF\.?\s*CATASTRAL|NUMERO\s+DE\s+EXPEDIENTE|NUMERO\s+DE\s+DOCUMENTO|CLAVE\s+DE\s+LIQUIDACION|EXPEDIENTE|REFERENCIA|DOCUMENTO|IDENTIFICACION"),
+                   r"|REF\.?\s*CATASTRAL|NUMERO\s+DE\s+EXPEDIENTE|NUMERO\s+DE\s+DOCUMENTO|CLAVE\s+DE\s+LIQUIDACION|EXPEDIENTE|REFERENCIA|DOCUMENTO|IDENTIFICACION|OPERACION"),
     ("NSS", r"NUMERO\s+DE\s+AFILIACION|N[.º°O]*\s*(?:DE\s+)?AFILIACION|SEGURIDAD\s+SOCIAL\s+N[.º°O]*|NSS|NAF"),
     ("DNI_NIF", r"DNI\s*/\s*NIF|NIF\s*/\s*NIE|DNI|NIF|NIE|CIF"),
     ("CUENTA", r"NUMERO\s+DE\s+CUENTA|CUENTA\s+BANCARIA|DATOS\s+BANCARIOS|IBAN|CCC|CUENTA"),
     ("EMPRESA", r"RAZON\s+SOCIAL|DENOMINACION\s+SOCIAL|NOMBRE\s+DE\s+LA\s+EMPRESA|EMPRESA"),
-    ("PERSONA", r"NOMBRE\s+Y\s+APELLIDOS|APELLIDOS\s+Y\s+NOMBRE|PERSONA\s+TRABAJADORA|NOMBRE(?:\s+COMPLETO)?|APELLIDOS|TITULAR|INTERESAD[OA]|DESTINATARI[OA]|REPRESENTANTE|SOLICITANTE|CONTRIBUYENTE"),
+    ("PERSONA", r"NOMBRE\s+Y\s+APELLIDOS|APELLIDOS\s+Y\s+NOMBRE|PERSONA\s+TRABAJADORA|NOMBRE(?:\s+COMPLETO)?|APELLIDOS|TITULAR|INTERESAD[OA]|DESTINATARI[OA]|REPRESENTANTE|SOLICITANTE|CONTRIBUYENTE"
+                r"|CLIENTE|APODERAD[OA]|ARRENDADOR(?:A)?|ARRENDATARI[OA]|SUJETO\s+PASIVO"),
     ("DIRECCION", r"DOMICILIO(?:\s+(?:FISCAL|SOCIAL|DE\s+NOTIFICACIONES))?|DIRECCION(?:\s+POSTAL)?"),
-    ("EMAIL", r"CORREO\s+ELECTRONICO|E-?MAIL"),
+    ("EMAIL", r"CORREO(?:\s+ELECTRONICO)?|E-?MAIL"),
     ("TELEFONO", r"TELEFONO|MOVIL|TEL[.]?"),
 ]
 LABEL_RE = re.compile(r"(?<!\w)(?:" + "|".join(f"(?P<L{i}>{pattern})" for i, (_, pattern) in enumerate(LABELS)) + r")(?!\w)\s*[:=]?\s*", re.I)
@@ -42,6 +44,8 @@ NAME_STOP = re.compile(r"\b(?:CON\s+(?:DNI|NIF|NIE|DOMICILIO)|EN\s+CALIDAD|A\s+E
 FLOOR = re.compile(r"\b(?:ESCALERA|ESC\.?|PLANTA|PISO|PUERTA|PTA\.?|BLOQUE|BLQ\.?|PORTAL|BAJO|BAJA|ENTRESUELO|ATICO|DUPLICADO|KM)\b|\d+\s*[ºª°]", re.I)
 SECTION_HEADING = re.compile(r"^(?:DATOS\s+(?:DEL?|DE\s+LA)|INFORMACION\s+(?:SOBRE|DEL?)|DOCUMENTACION|ADVERTENCIAS|PROCEDIMIENTO)\b", re.I)
 CODE = re.compile(r"^[A-Z0-9*][A-Z0-9\s*./_-]*$", re.I)
+EMAIL_VALUE = re.compile(r"[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}")
+OCR_EMAIL_VALUE = re.compile(r"[\w.+-]+[O0][\w-]+(?:\.[\w-]+)*\.[A-Za-z]{2,}")
 
 
 def _key(value):
@@ -51,6 +55,37 @@ def _key(value):
 def _rect(words):
     return [min(w["box"][0] for w in words), min(w["box"][1] for w in words),
             max(w["box"][2] for w in words), max(w["box"][3] for w in words)]
+
+
+def _rotate_box(box, rotation):
+    a, b, c, d = box
+    if rotation == 90:
+        return [1 - d, a, 1 - b, c]
+    if rotation == 180:
+        return [1 - c, 1 - d, 1 - a, 1 - b]
+    if rotation == 270:
+        return [b, 1 - c, d, 1 - a]
+    return list(box)
+
+
+def _reading_rotation(channels, declared):
+    if not declared:
+        return 0
+    upright, turned = 0, 0
+    for channel in channels.values():
+        words = channel["words"]
+        for before, after in zip(words, words[1:]):
+            if before["line"] != after["line"]:
+                continue
+            a, b = before["box"], after["box"]
+            dx = b[0] + b[2] - a[0] - a[2]
+            dy = b[1] + b[3] - a[1] - a[3]
+            if dx > abs(dy):
+                upright += 1
+            elif dx or dy:
+                turned += 1
+    # A PDF rotation can already have made vertical source text upright.
+    return 0 if upright > turned else declared
 
 
 def _lines(channel):
@@ -201,6 +236,9 @@ def _labelled(lines, output, source):
             if not words:
                 continue
             value = " ".join(w["text"] for w in words)
+            if category == "EMAIL" and not (EMAIL_VALUE.fullmatch(value)
+                                           or (source == "ocr" and OCR_EMAIL_VALUE.fullmatch(value))):
+                continue
             if category in {"PERSONA", "EMPRESA"}:
                 stop = NAME_STOP.search(_fold(value))
                 if stop:
@@ -217,12 +255,14 @@ def _labelled(lines, output, source):
                 value = " ".join(w["text"] for w in words)
                 if not value or (category != "CODIGO" and not any(c.isdigit() for c in value)):
                     continue
+                if match[0].rstrip(" :=") == "OPERACION" and not reference_value(value):
+                    continue
             if category in {"PERSONA", "EMPRESA", "DIRECCION", "CODIGO", "REFERENCIA", "NSS", "CUENTA"}:
                 words = _continuation(value_line, lines, category, words)
             _add(output, words, category, "Campo etiquetado completo; revisar limites", source)
 
 
-def _model_fields(channel, lines, predictions, output, source, channels=None):
+def _model_fields(channel, lines, predictions, output, source, channels=None, signature_captions=()):
     for prediction in predictions:
         label = prediction.get("label", "")
         # spaCy MISC includes laws, headings and dates; it is not a PII category.
@@ -240,23 +280,37 @@ def _model_fields(channel, lines, predictions, output, source, channels=None):
         related = [line for line in lines if any(w in line["words"] for w in words)]
         if not words:
             continue
+        # A model span can bridge separated PDF blocks or adjacent form rows.
+        # The independent labelled and format rules still cover valid values.
+        if category in {"PERSONA", "EMPRESA", "DIRECCION"} and any(
+                abs(right["rect"][0] - left["rect"][0]) > .045
+                or right["rect"][1] <= left["rect"][1]
+                or right["rect"][1] - left["rect"][3] > .024
+                for left, right in zip(related, related[1:])):
+            continue
         if category == "EMPRESA" and postal_province_span(channel, words, output, source, STREET, channels):
             continue
         if public_legal_span(channel["text"], start, end, category):
+            continue
+        if (category in {"PERSONA", "EMPRESA"} and len(related) == 1
+                and is_printed_signature_caption(related[0], signature_captions)):
             continue
         # Native extraction and OCR group adjacent table captions differently.
         caption = LABEL_RE.fullmatch(_fold(" ".join(word["text"] for word in words)))
         if (category in {"PERSONA", "EMPRESA", "DIRECCION"} and related
                 and all(not LABEL_RE.sub("", line["fold"]).strip() for line in related)):
             continue
-        # A reference caption sharing a line with other text needs evidence
-        # of an identifier before suppressing the model suggestion.
+        # A caption sharing a line with other text needs a matching identifier.
         if (category in {"PERSONA", "EMPRESA", "DIRECCION"} and caption
-                and LABELS[int(caption.lastgroup[1:])][0] == "REFERENCIA"):
+                and LABELS[int(caption.lastgroup[1:])][0] in {"REFERENCIA", "DNI_NIF"}):
             following = [word for word in channel["words"]
                          if word["start"] >= words[-1]["end"] and word["line"] == words[-1]["line"]]
-            if following and reference_value(following[0]["text"].strip(" :;=,")):
-                continue
+            if following:
+                token = following[0]["text"].strip(" :;=,")
+                kind = LABELS[int(caption.lastgroup[1:])][0]
+                if ((kind == "REFERENCIA" and reference_value(token))
+                        or (kind == "DNI_NIF" and model_value_allowed(kind, token, related))):
+                    continue
         if category in {"PERSONA", "EMPRESA", "DIRECCION"} and any(
                 line["start"] + line["offsets"][match.start()] <= start
                 and end <= line["start"] + line["offsets"][match.end()-1] + 1
@@ -334,8 +388,19 @@ def _merge(fields):
 def detect_fields(record, predictions=None):
     """Return complete editable suggestions; human review remains mandatory."""
     output, predictions = [], predictions or {}
+    channels = record["channels"]
+    rotation = _reading_rotation(channels, record.get("rotation", 0))
+    signature_captions = [_rotate_box(mark["caption_rect"], (-rotation) % 360)
+                          for mark in record.get("signature_marks", []) if "caption_rect" in mark]
+    if rotation:
+        # Match captions in reading orientation. Return boxes in the same
+        # displayed coordinates used by the preview, review and export.
+        channels = {source: dict(channel, words=[
+            dict(word, box=_rotate_box(word["box"], (-rotation) % 360))
+            for word in channel["words"]
+        ]) for source, channel in channels.items()}
     for source in ("native", "ocr"):
-        channel = record["channels"].get(source, {"text": "", "words": []})
+        channel = channels.get(source, {"text": "", "words": []})
         lines = _lines(channel)
         _labelled(lines, output, source)
         detect_administrative(channel, lines, lambda words, category, reason: _add(output, words, category, reason, source, True),
@@ -350,8 +415,12 @@ def detect_fields(record, predictions=None):
                 continue
             words = [w for w in channel["words"] if w["end"] > span["start"] and w["start"] < span["end"]]
             _add(output, words, ALIASES[span["label"]], "Patron de identificador", source)
-        _model_fields(channel, lines, predictions.get(source, []), output, source, record["channels"])
+        _model_fields(channel, lines, predictions.get(source, []), output, source, channels, signature_captions)
     fields = _merge(output)
+    if rotation:
+        for field in fields:
+            field["rect"] = _rotate_box(field["rect"], rotation)
+    fields.extend(signature_fields(record))
     codes = record.get("visual_codes", [])
     if not isinstance(codes, list) or len(codes) >= MAX_CODES or len(codes) + len(fields) > 750:
         raise ValueError("Too many or invalid visual-code suggestions")

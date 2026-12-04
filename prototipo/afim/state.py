@@ -8,6 +8,7 @@ import os
 from pathlib import Path
 import secrets
 import shutil
+import stat
 import sys
 import tempfile
 import threading
@@ -177,9 +178,18 @@ class CaseStore:
 
     @staticmethod
     def _budget(case):
-        total = sum(path.stat().st_size for path in case.directory.rglob("*") if path.is_file())
-        if total > 256 * 1024**2:
-            raise WorkerError("storage", "El documento supera el espacio temporal del piloto.")
+        total = 0
+        for path in case.directory.rglob("*"):
+            try:
+                entry = path.stat()
+            except FileNotFoundError:
+                # The worker publishes staging files by rename. The final,
+                # post-worker budget check accounts for their stable paths.
+                continue
+            if stat.S_ISREG(entry.st_mode):
+                total += entry.st_size
+                if total > 256 * 1024**2:
+                    raise WorkerError("storage", "El documento supera el espacio temporal del piloto.")
 
     def _progress(self, sid, case, stage, done, total):
         with self.lock:

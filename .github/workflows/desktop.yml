@@ -28,7 +28,7 @@ jobs:
           architecture: x64
       - run: python -m pip install -r desktop/requirements-build.txt pytest
       - name: Test worker and resource contracts
-        run: python -m pytest tests/desktop -q
+        run: python -m pytest tests/desktop tests/pilot/test_case_storage_budget.py tests/pilot/test_signature_marks.py tests/pilot/test_fields.py tests/validation/test_gestoria_detection.py -q
       - name: Verify and extract offline resources
         shell: pwsh
         env:
@@ -110,6 +110,21 @@ jobs:
             if (!$webview) { throw 'The installed app did not load its bundled WebView2 runtime' }
             python tests/desktop/installed_smoke.py --startup "$startup" --report (Join-Path $artifacts 'windows-install-test.json')
             if ($LASTEXITCODE -ne 0) { throw 'The installed app failed the PDF workflow' }
+            $env:PYTHONUTF8 = '1'
+            $ocr = Get-ChildItem $installed -Recurse -Filter tesseract.exe | Select-Object -First 1
+            $spanish = Get-ChildItem $installed -Recurse -Filter spa.traineddata | Select-Object -First 1
+            if (!$ocr -or !$spanish) { throw 'Installed OCR resources are missing' }
+            $env:PATH = "$($ocr.DirectoryName);$env:PATH"
+            foreach ($corpus in @('anonim-corpus-20261203', 'anonim-validation-20261204')) {
+              $fixtures = Join-Path 'deliverables' $corpus
+              $out = Join-Path $artifacts $corpus
+              python tests/validation/run_release_corpus.py $fixtures --startup $startup --tessdata $spanish.DirectoryName --output-folder $out --synthetic-only
+              if ($LASTEXITCODE -ne 0) { throw "Windows PDF corpus failed for $corpus" }
+              $checks = @()
+              if ($corpus -eq 'anonim-corpus-20261203') { $checks += '--gestoria' }
+              python tests/validation/check_corpus_exports.py $fixtures $out @checks
+              if ($LASTEXITCODE -ne 0) { throw "Windows exported content differed for $corpus" }
+            }
           } finally {
             if (!$app.HasExited) {
               $null = $app.CloseMainWindow()
@@ -132,6 +147,8 @@ jobs:
             deliverables/desktop/SHA256SUMS.txt
             deliverables/desktop/self-test.json
             deliverables/desktop/windows-install-test.json
+            deliverables/desktop/anonim-*/results.json
+            deliverables/desktop/anonim-*/export-checks.json
       - uses: actions/upload-artifact@v4
         if: failure()
         with:

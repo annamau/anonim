@@ -8,6 +8,7 @@ from PIL import Image
 
 from .barcodes import detect_visual_codes
 from .ocr import recognise, review_status
+from .signatures import find_signature_marks
 
 
 DPI = 200
@@ -79,8 +80,6 @@ def extract_page(page, tessdata=None, ocr_fn=None):
     if ocr_fn is None and (tessdata is None or not (Path(tessdata) / "spa.traineddata").is_file()):
         raise ValueError("Missing local Spanish OCR resource: spa.traineddata")
     pixmap = page.get_pixmap(dpi=DPI, alpha=False)
-    with Image.frombytes("RGB", (pixmap.width, pixmap.height), pixmap.samples) as image:
-        visual_codes = detect_visual_codes(image)
     text, raw_words = (ocr_fn or recognise)(pixmap.tobytes("png"), tessdata, threads=1, timeout=60)
     words = []
     for index, raw in enumerate(raw_words):
@@ -94,7 +93,11 @@ def extract_page(page, tessdata=None, ocr_fn=None):
         words.append({"text": text[start:end], "start": start, "end": end,
                       "box": _normalised_box(fitz.Rect(x, y, x + width, y + height), pixmap.width, pixmap.height),
                       "confidence": float(raw["confidence"]), "line": str(line), "source": "ocr"})
-    return {"index": page.number, "width": page.rect.width, "height": page.rect.height,
-            "channels": {"native": native, "ocr": {"text": text, "words": words}},
-            "visual_codes": visual_codes,
+    ocr = {"text": text, "words": words}
+    with Image.frombytes("RGB", (pixmap.width, pixmap.height), pixmap.samples) as image:
+        visual_codes = detect_visual_codes(image)
+        signature_marks = find_signature_marks(page, native, image, ocr)
+    return {"index": page.number, "width": page.rect.width, "height": page.rect.height, "rotation": page.rotation,
+            "channels": {"native": native, "ocr": ocr},
+            "visual_codes": visual_codes, "signature_marks": signature_marks,
             "ocr_review": review_status(text, words)}

@@ -1,0 +1,1300 @@
+[
+  {
+    "file": "01-factura-proveedor.pdf",
+    "title": "Factura de proveedor a dos columnas",
+    "pages": 1,
+    "layout": [
+      "columnas"
+    ],
+    "sha256": "19e1d1193f3b80aed0e4b2b720863633fc2e2f95e9c28b812b2f87b80888258a",
+    "annotations": [
+      {
+        "page": 0,
+        "kind": "remove",
+        "field": "Proveedor",
+        "value": "Nubaria de Muestra SL",
+        "rect": [
+          0.08907563025210084,
+          0.15213777446973353,
+          0.2964436507024685,
+          0.17171971191986157
+        ]
+      },
+      {
+        "page": 0,
+        "kind": "remove",
+        "field": "Cliente",
+        "value": "Aitana Muestra Serra",
+        "rect": [
+          0.519327731092437,
+          0.15213777446973353,
+          0.7098755908613446,
+          0.17171971191986157
+        ]
+      },
+      {
+        "page": 0,
+        "kind": "remove",
+        "field": "NIF",
+        "value": "12345678Z",
+        "rect": [
+          0.08907563025210084,
+          0.20201900962412783,
+          0.19110586983816966,
+          0.22160094707425587
+        ]
+      },
+      {
+        "page": 0,
+        "kind": "remove",
+        "field": "Correo",
+        "value": "pedidos@nubaria.example.invalid",
+        "rect": [
+          0.519327731092437,
+          0.20201900962412783,
+          0.8222721901260505,
+          0.22160094707425587
+        ]
+      },
+      {
+        "page": 0,
+        "kind": "remove",
+        "field": "IBAN",
+        "value": "ES91 2100 0418 4502 0005 1332",
+        "rect": [
+          0.08907563025210084,
+          0.25190024477852213,
+          0.39070914132254464,
+          0.27148218222865017
+        ]
+      },
+      {
+        "page": 0,
+        "kind": "keep",
+        "field": "Fecha",
+        "value": "18/11/2026",
+        "rect": [
+          0.519327731092437,
+          0.25190024477852213,
+          0.6202486951811975,
+          0.27148218222865017
+        ]
+      },
+      {
+        "page": 0,
+        "kind": "keep",
+        "field": "Detalle",
+        "value": "Asistencia trimestral",
+        "rect": [
+          0.08907563025210084,
+          0.30178147993291643,
+          0.2694991424304097,
+          0.32136343550512175
+        ]
+      },
+      {
+        "page": 0,
+        "kind": "keep",
+        "field": "Base imponible",
+        "value": "1.725,00 EUR",
+        "rect": [
+          0.519327731092437,
+          0.30178147993291643,
+          0.646003325646665,
+          0.32136343550512175
+        ]
+      },
+      {
+        "page": 0,
+        "kind": "keep",
+        "field": "Total factura",
+        "value": "2.087,25 EUR",
+        "rect": [
+          0.08907563025210084,
+          0.35166271508731073,
+          0.2157512504513524,
+          0.37124467065951605
+        ]
+      }
+    ]
+  },
+  {
+    "file": "02-nomina.pdf",
+    "title": "Nómina mensual con tabla de devengos",
+    "pages": 1,
+    "layout": [
+      "tabla"
+    ],
+    "sha256": "f62beaa12b9b67acfe5112a6f7812259c8d14c5bff810a49f9b1ab573406df68",
+    "annotations": [
+      {
+        "page": 0,
+        "kind": "remove",
+        "field": "Persona trabajadora",
+        "value": "Nerea Sanabria Vela",
+        "rect": [
+          0.35126050420168065,
+          0.13076009319966875,
+          0.5384604574251576,
+          0.15034203971083543
+        ]
+      },
+      {
+        "page": 0,
+        "kind": "remove",
+        "field": "DNI",
+        "value": "87654321X",
+        "rect": [
+          0.35126050420168065,
+          0.1806413374151017,
+          0.4544201249835872,
+          0.20022327486522973
+        ]
+      },
+      {
+        "page": 0,
+        "kind": "remove",
+        "field": "NSS",
+        "value": "28/1234567890",
+        "rect": [
+          0.35126050420168065,
+          0.230522572569496,
+          0.49142850988051473,
+          0.250104510019624
+        ]
+      },
+      {
+        "page": 0,
+        "kind": "remove",
+        "field": "Empresa",
+        "value": "Pruebas Laborales Nivar SL",
+        "rect": [
+          0.35126050420168065,
+          0.2804038077238903,
+          0.6034621294806986,
+          0.2999857451740183
+        ]
+      },
+      {
+        "page": 0,
+        "kind": "keep",
+        "field": "Periodo",
+        "value": "Noviembre 2026",
+        "rect": [
+          0.35126050420168065,
+          0.3302850428782846,
+          0.49921341583508405,
+          0.3498669984504899
+        ]
+      },
+      {
+        "page": 0,
+        "kind": "keep",
+        "field": "Concepto",
+        "value": "Salario base",
+        "rect": [
+          0.35126050420168065,
+          0.3801662780326789,
+          0.46335459476759455,
+          0.3997482336048842
+        ]
+      },
+      {
+        "page": 0,
+        "kind": "keep",
+        "field": "Cotización",
+        "value": "Contingencias comunes",
+        "rect": [
+          0.35126050420168065,
+          0.4300475131870732,
+          0.5664739015723477,
+          0.4496294687592785
+        ]
+      },
+      {
+        "page": 0,
+        "kind": "keep",
+        "field": "Líquido a percibir",
+        "value": "1.684,42 EUR",
+        "rect": [
+          0.35126050420168065,
+          0.4799287483414675,
+          0.4779360987559086,
+          0.4995107039136728
+        ]
+      }
+    ]
+  },
+  {
+    "file": "03-iva-expediente.pdf",
+    "title": "Requerimiento de IVA con anexo escaneado",
+    "pages": 3,
+    "layout": [
+      "texto",
+      "scan",
+      "texto"
+    ],
+    "sha256": "42c063c74717fbf41ee183daf78d5f20ec938e02dd6a79671f2914271262313d",
+    "annotations": [
+      {
+        "page": 0,
+        "kind": "remove",
+        "field": "Titular",
+        "value": "Valeria Varela Nogués",
+        "rect": [
+          0.35126050420168065,
+          0.13076009319966875,
+          0.5530218044248949,
+          0.15034203971083543
+        ]
+      },
+      {
+        "page": 0,
+        "kind": "remove",
+        "field": "NIF",
+        "value": "12345678Z",
+        "rect": [
+          0.35126050420168065,
+          0.1806413374151017,
+          0.45329071814272587,
+          0.20022327486522973
+        ]
+      },
+      {
+        "page": 0,
+        "kind": "remove",
+        "field": "Expediente",
+        "value": "IVA-2026-81-00492",
+        "rect": [
+          0.35126050420168065,
+          0.230522572569496,
+          0.5272671739594276,
+          0.250104510019624
+        ]
+      },
+      {
+        "page": 0,
+        "kind": "remove",
+        "field": "Domicilio",
+        "value": "Calle del Ensayo 28, 28080 Madrid",
+        "rect": [
+          0.35126050420168065,
+          0.2804038077238903,
+          0.6651360519793855,
+          0.2999857451740183
+        ]
+      },
+      {
+        "page": 0,
+        "kind": "keep",
+        "field": "Periodo comprobado",
+        "value": "Tercer trimestre 2025",
+        "rect": [
+          0.35126050420168065,
+          0.3302850428782846,
+          0.5440268636751575,
+          0.3498669984504899
+        ]
+      },
+      {
+        "page": 0,
+        "kind": "keep",
+        "field": "Procedimiento",
+        "value": "Requerimiento de documentación",
+        "rect": [
+          0.35126050420168065,
+          0.3801662780326789,
+          0.6527932046842174,
+          0.3997482336048842
+        ]
+      },
+      {
+        "page": 0,
+        "kind": "keep",
+        "field": "Plazo de respuesta",
+        "value": "Diez días hábiles",
+        "rect": [
+          0.35126050420168065,
+          0.4300475131870732,
+          0.5048201360622374,
+          0.4496294687592785
+        ]
+      },
+      {
+        "page": 1,
+        "kind": "remove",
+        "field": "Titular",
+        "value": "Valeria Varela Nogués",
+        "rect": [
+          0.35126050420168065,
+          0.13076009319966875,
+          0.5530218044248949,
+          0.15034203971083543
+        ]
+      },
+      {
+        "page": 1,
+        "kind": "remove",
+        "field": "Referencia",
+        "value": "IVA-2026-81-00492",
+        "rect": [
+          0.35126050420168065,
+          0.1806413374151017,
+          0.5272671739594276,
+          0.20022327486522973
+        ]
+      },
+      {
+        "page": 1,
+        "kind": "remove",
+        "field": "CSV",
+        "value": "V03D-819K-X77L-40T9",
+        "rect": [
+          0.35126050420168065,
+          0.230522572569496,
+          0.5619965881860557,
+          0.250104510019624
+        ]
+      },
+      {
+        "page": 1,
+        "kind": "keep",
+        "field": "Anexo",
+        "value": "Relación de justificantes",
+        "rect": [
+          0.35126050420168065,
+          0.2804038077238903,
+          0.5687125582654937,
+          0.2999857451740183
+        ]
+      },
+      {
+        "page": 1,
+        "kind": "keep",
+        "field": "Cuota declarada",
+        "value": "782,64 EUR",
+        "rect": [
+          0.35126050420168065,
+          0.3302850428782846,
+          0.4611159380744485,
+          0.3498669984504899
+        ]
+      },
+      {
+        "page": 2,
+        "kind": "keep",
+        "field": "Resolución",
+        "value": "Forma y lugar de presentación",
+        "rect": [
+          0.35126050420168065,
+          0.13076009319966875,
+          0.6247596035484506,
+          0.15034203971083543
+        ]
+      },
+      {
+        "page": 2,
+        "kind": "keep",
+        "field": "Trámite",
+        "value": "Aportación de documentación",
+        "rect": [
+          0.35126050420168065,
+          0.1806413374151017,
+          0.6180637904575893,
+          0.20022327486522973
+        ]
+      },
+      {
+        "page": 2,
+        "kind": "keep",
+        "field": "Normativa",
+        "value": "Ley General Tributaria",
+        "rect": [
+          0.35126050420168065,
+          0.230522572569496,
+          0.5518923975840336,
+          0.250104510019624
+        ]
+      }
+    ]
+  },
+  {
+    "file": "04-extracto-bancario.pdf",
+    "title": "Extracto bancario apaisado en dos páginas",
+    "pages": 2,
+    "layout": [
+      "paisaje",
+      "paisaje-scan"
+    ],
+    "sha256": "fc8ead7cf0ce80af1fd4cde345aaa2effa6b415b7eced0b2e6c32fa541728aad",
+    "annotations": [
+      {
+        "page": 0,
+        "kind": "remove",
+        "field": "Titular",
+        "value": "Lucas Monte Rivas",
+        "rect": [
+          0.24821852731591448,
+          0.18504201424222033,
+          0.36940140169193514,
+          0.21275293686810662
+        ]
+      },
+      {
+        "page": 0,
+        "kind": "remove",
+        "field": "IBAN",
+        "value": "ES91 2100 0418 4502 0005 1332",
+        "rect": [
+          0.24821852731591448,
+          0.2556302623588498,
+          0.46136808055596795,
+          0.28334117216222426
+        ]
+      },
+      {
+        "page": 0,
+        "kind": "remove",
+        "field": "Operación",
+        "value": "TRF-2026-893096",
+        "rect": [
+          0.24821852731591448,
+          0.32621849765296745,
+          0.3646555558519522,
+          0.35392940745634194
+        ]
+      },
+      {
+        "page": 0,
+        "kind": "keep",
+        "field": "Fecha valor",
+        "value": "05/11/2026",
+        "rect": [
+          0.24821852731591448,
+          0.3968067329470851,
+          0.31953441049027614,
+          0.42451764275045956
+        ]
+      },
+      {
+        "page": 0,
+        "kind": "keep",
+        "field": "Concepto",
+        "value": "Cargo de mantenimiento",
+        "rect": [
+          0.24821852731591448,
+          0.46739496824120275,
+          0.40426124699608446,
+          0.49510590368960083
+        ]
+      },
+      {
+        "page": 0,
+        "kind": "keep",
+        "field": "Saldo final",
+        "value": "23.904,17 EUR",
+        "rect": [
+          0.24821852731591448,
+          0.5379832035353204,
+          0.3456579285392852,
+          0.5656941389837185
+        ]
+      },
+      {
+        "page": 1,
+        "kind": "remove",
+        "field": "Titular",
+        "value": "Lucas Monte Rivas",
+        "rect": [
+          0.24821852731591448,
+          0.18504201424222033,
+          0.36940140169193514,
+          0.21275293686810662
+        ]
+      },
+      {
+        "page": 1,
+        "kind": "remove",
+        "field": "IBAN",
+        "value": "ES91 2100 0418 4502 0005 1332",
+        "rect": [
+          0.24821852731591448,
+          0.2556302623588498,
+          0.46136808055596795,
+          0.28334117216222426
+        ]
+      },
+      {
+        "page": 1,
+        "kind": "keep",
+        "field": "Detalle del movimiento",
+        "value": "Adeudo domiciliado",
+        "rect": [
+          0.24821852731591448,
+          0.32621849765296745,
+          0.3725795428713257,
+          0.35392940745634194
+        ]
+      },
+      {
+        "page": 1,
+        "kind": "keep",
+        "field": "Importe",
+        "value": "79,52 EUR",
+        "rect": [
+          0.24821852731591448,
+          0.3968067329470851,
+          0.31792397397147787,
+          0.42451764275045956
+        ]
+      }
+    ]
+  },
+  {
+    "file": "05-arrendamiento.pdf",
+    "title": "Contrato de arrendamiento con repeticiones",
+    "pages": 2,
+    "layout": [
+      "parrafo",
+      "parrafo"
+    ],
+    "sha256": "417babe68778b5cc3fc9fa51a63adf732b2eda8ebf4a556fdf91653c65510747",
+    "annotations": [
+      {
+        "page": 0,
+        "kind": "remove",
+        "field": "Arrendadora",
+        "value": "Claudia Rubió Vidal",
+        "rect": [
+          0.35126050420168065,
+          0.13076009319966875,
+          0.5283562668231355,
+          0.15034203971083543
+        ]
+      },
+      {
+        "page": 0,
+        "kind": "remove",
+        "field": "Arrendatario",
+        "value": "Óscar Sáenz Navas",
+        "rect": [
+          0.35126050420168065,
+          0.1806413374151017,
+          0.5305949235162815,
+          0.20022327486522973
+        ]
+      },
+      {
+        "page": 0,
+        "kind": "remove",
+        "field": "Inmueble",
+        "value": "Avenida del Ejemplo 37, 08080 Barcelona",
+        "rect": [
+          0.35126050420168065,
+          0.230522572569496,
+          0.7268099744780725,
+          0.250104510019624
+        ]
+      },
+      {
+        "page": 0,
+        "kind": "remove",
+        "field": "Correo",
+        "value": "contrato@example.invalid",
+        "rect": [
+          0.35126050420168065,
+          0.2804038077238903,
+          0.5835764139640232,
+          0.2999857451740183
+        ]
+      },
+      {
+        "page": 0,
+        "kind": "keep",
+        "field": "Cláusula primera",
+        "value": "Uso de oficina",
+        "rect": [
+          0.35126050420168065,
+          0.3302850428782846,
+          0.47904534860819326,
+          0.3498669984504899
+        ]
+      },
+      {
+        "page": 0,
+        "kind": "keep",
+        "field": "Duración",
+        "value": "Doce meses",
+        "rect": [
+          0.35126050420168065,
+          0.3801662780326789,
+          0.46333443777901784,
+          0.3997482336048842
+        ]
+      },
+      {
+        "page": 0,
+        "kind": "keep",
+        "field": "Renta mensual",
+        "value": "950,00 EUR",
+        "rect": [
+          0.35126050420168065,
+          0.4300475131870732,
+          0.4611159380744485,
+          0.4496294687592785
+        ]
+      },
+      {
+        "page": 1,
+        "kind": "remove",
+        "field": "Arrendadora",
+        "value": "Claudia Rubió Vidal",
+        "rect": [
+          0.35126050420168065,
+          0.13076009319966875,
+          0.5283562668231355,
+          0.15034203971083543
+        ]
+      },
+      {
+        "page": 1,
+        "kind": "remove",
+        "field": "Arrendatario",
+        "value": "Óscar Sáenz Navas",
+        "rect": [
+          0.35126050420168065,
+          0.1806413374151017,
+          0.5305949235162815,
+          0.20022327486522973
+        ]
+      },
+      {
+        "page": 1,
+        "kind": "remove",
+        "field": "NIE",
+        "value": "X1234567L",
+        "rect": [
+          0.35126050420168065,
+          0.230522572569496,
+          0.4544201249835872,
+          0.250104510019624
+        ]
+      },
+      {
+        "page": 1,
+        "kind": "keep",
+        "field": "Cláusula quinta",
+        "value": "Forma y lugar de pago",
+        "rect": [
+          0.35126050420168065,
+          0.2804038077238903,
+          0.5541512112657563,
+          0.2999857451740183
+        ]
+      },
+      {
+        "page": 1,
+        "kind": "keep",
+        "field": "Fianza",
+        "value": "1.900,00 EUR",
+        "rect": [
+          0.35126050420168065,
+          0.3302850428782846,
+          0.4779360987559086,
+          0.3498669984504899
+        ]
+      }
+    ]
+  },
+  {
+    "file": "06-plusvalia-catastro.pdf",
+    "title": "Liquidación municipal y referencia catastral",
+    "pages": 1,
+    "layout": [
+      "tabla"
+    ],
+    "sha256": "34913c6c4b247e2fc1f3c9a07826a28421c89a362e1a797f03fad9d36ea7626f",
+    "annotations": [
+      {
+        "page": 0,
+        "kind": "remove",
+        "field": "Sujeto pasivo",
+        "value": "Izaro Etxarri Marín",
+        "rect": [
+          0.35126050420168065,
+          0.13076009319966875,
+          0.5171226693802521,
+          0.15034203971083543
+        ]
+      },
+      {
+        "page": 0,
+        "kind": "remove",
+        "field": "Referencia catastral",
+        "value": "9876543VK4797N0001AB",
+        "rect": [
+          0.35126050420168065,
+          0.1806413374151017,
+          0.5878318466058299,
+          0.20022327486522973
+        ]
+      },
+      {
+        "page": 0,
+        "kind": "remove",
+        "field": "Número de liquidación",
+        "value": "LQ-2026-906081",
+        "rect": [
+          0.35126050420168065,
+          0.230522572569496,
+          0.5037310431985295,
+          0.250104510019624
+        ]
+      },
+      {
+        "page": 0,
+        "kind": "remove",
+        "field": "Domicilio",
+        "value": "Plaza de la Muestra 18, 48080 Bilbao",
+        "rect": [
+          0.35126050420168065,
+          0.2804038077238903,
+          0.6864536830357143,
+          0.2999857451740183
+        ]
+      },
+      {
+        "page": 0,
+        "kind": "keep",
+        "field": "Emisor",
+        "value": "Ayuntamiento de Bilbao",
+        "rect": [
+          0.35126050420168065,
+          0.3302850428782846,
+          0.5642554018677783,
+          0.3498669984504899
+        ]
+      },
+      {
+        "page": 0,
+        "kind": "keep",
+        "field": "Procedimiento",
+        "value": "Liquidación de plusvalía",
+        "rect": [
+          0.35126050420168065,
+          0.3801662780326789,
+          0.5664940585609244,
+          0.3997482336048842
+        ]
+      },
+      {
+        "page": 0,
+        "kind": "keep",
+        "field": "Capítulo",
+        "value": "Forma y lugar de pago",
+        "rect": [
+          0.35126050420168065,
+          0.4300475131870732,
+          0.5541512112657563,
+          0.4496294687592785
+        ]
+      },
+      {
+        "page": 0,
+        "kind": "keep",
+        "field": "Cuota íntegra",
+        "value": "645,38 EUR",
+        "rect": [
+          0.35126050420168065,
+          0.4799287483414675,
+          0.4611159380744485,
+          0.4995107039136728
+        ]
+      }
+    ]
+  },
+  {
+    "file": "07-comunicacion-irpf.pdf",
+    "title": "Comunicación IRPF con campos PDF editables",
+    "pages": 1,
+    "layout": [
+      "formulario"
+    ],
+    "sha256": "f025a608291fd930818721806de36ba0f6b8dea266137e9290ac3f558dae1360",
+    "annotations": [
+      {
+        "page": 0,
+        "kind": "keep",
+        "field": "Ejercicio",
+        "value": "2026",
+        "rect": [
+          0.35126050420168065,
+          0.230522572569496,
+          0.3961142660189076,
+          0.250104510019624
+        ]
+      },
+      {
+        "page": 0,
+        "kind": "keep",
+        "field": "Epígrafe",
+        "value": "Comunicación de datos al pagador",
+        "rect": [
+          0.35126050420168065,
+          0.2804038077238903,
+          0.6628973952862395,
+          0.2999857451740183
+        ]
+      },
+      {
+        "page": 0,
+        "kind": "remove",
+        "field": "Nombre y apellidos",
+        "value": "Leire Armentia Cano",
+        "rect": [
+          0.3563025210084034,
+          0.12826603325415678,
+          0.6621848739495798,
+          0.1496437054631829
+        ]
+      },
+      {
+        "page": 0,
+        "kind": "remove",
+        "field": "DNI",
+        "value": "12345678Z",
+        "rect": [
+          0.3563025210084034,
+          0.17814726840855108,
+          0.6621848739495798,
+          0.1995249406175772
+        ]
+      }
+    ]
+  },
+  {
+    "file": "08-alta-escaneada.pdf",
+    "title": "Alta de autónomo con escaneo JPEG a 110 dpi",
+    "pages": 1,
+    "layout": [
+      "scan-low"
+    ],
+    "sha256": "9e3294bb93efd47da64080c5f07189679e4e3fedd0eda6eb4cceee42cc5c0f29",
+    "annotations": [
+      {
+        "page": 0,
+        "kind": "remove",
+        "field": "Solicitante",
+        "value": "Maialen Pardo Soler",
+        "rect": [
+          0.35126050420168065,
+          0.12820664720693847,
+          0.5644134265034139,
+          0.15105225298013936
+        ]
+      },
+      {
+        "page": 0,
+        "kind": "remove",
+        "field": "DNI",
+        "value": "87654321X",
+        "rect": [
+          0.35126050420168065,
+          0.17808788236133277,
+          0.4716134207589286,
+          0.2009334971955723
+        ]
+      },
+      {
+        "page": 0,
+        "kind": "remove",
+        "field": "Teléfono",
+        "value": "612 34 56 70",
+        "rect": [
+          0.35126050420168065,
+          0.22796911751572707,
+          0.48862514976693805,
+          0.2508147323499666
+        ]
+      },
+      {
+        "page": 0,
+        "kind": "remove",
+        "field": "Correo",
+        "value": "alta@gestoria.example.invalid",
+        "rect": [
+          0.35126050420168065,
+          0.27785035267012137,
+          0.6654486648174895,
+          0.3006959675043609
+        ]
+      },
+      {
+        "page": 0,
+        "kind": "keep",
+        "field": "Actividad",
+        "value": "Servicios de consultoría",
+        "rect": [
+          0.35126050420168065,
+          0.32773160594659295,
+          0.6010251341747637,
+          0.3505772026587552
+        ]
+      },
+      {
+        "page": 0,
+        "kind": "keep",
+        "field": "Fecha de alta",
+        "value": "01/10/2026",
+        "rect": [
+          0.35126050420168065,
+          0.37761284110098725,
+          0.4690016289719013,
+          0.4004584378131495
+        ]
+      }
+    ]
+  },
+  {
+    "file": "09-anexo-rotado.pdf",
+    "title": "Anexo escaneado con orientación de página girada",
+    "pages": 1,
+    "layout": [
+      "scan-rotado"
+    ],
+    "sha256": "7488639f9832434d510adf4f73046883650da98f3501826be603db9a38f165fe",
+    "annotations": [
+      {
+        "page": 0,
+        "kind": "remove",
+        "field": "Representante",
+        "value": "Irene Núñez Mora",
+        "rect": [
+          0.8496579421670873,
+          0.35126050420168065,
+          0.8692399339834471,
+          0.5126655129825368
+        ]
+      },
+      {
+        "page": 0,
+        "kind": "remove",
+        "field": "DNI",
+        "value": "12345678Z",
+        "rect": [
+          0.799776707012693,
+          0.35126050420168065,
+          0.8193586988290529,
+          0.45329071814272587
+        ]
+      },
+      {
+        "page": 0,
+        "kind": "remove",
+        "field": "Expediente",
+        "value": "REC-2026-991821",
+        "rect": [
+          0.7498954718582987,
+          0.35126050420168065,
+          0.7694774636746585,
+          0.5194016400505514
+        ]
+      },
+      {
+        "page": 0,
+        "kind": "keep",
+        "field": "Tipo de recurso",
+        "value": "Reposición",
+        "rect": [
+          0.7000142367039044,
+          0.35126050420168065,
+          0.7195962285202643,
+          0.45101174747242645
+        ]
+      },
+      {
+        "page": 0,
+        "kind": "keep",
+        "field": "Fecha de registro",
+        "value": "02/10/2026",
+        "rect": [
+          0.6501330015495101,
+          0.35126050420168065,
+          0.6697149933658699,
+          0.4521814682904412
+        ]
+      }
+    ]
+  },
+  {
+    "file": "10-poder-qr-firma.pdf",
+    "title": "Autorización con QR y firma simulada",
+    "pages": 1,
+    "layout": [
+      "qr"
+    ],
+    "sha256": "b653164a0ecea12b935c62e1a6002db43f8892d76be0338a9404461c4b2c6607",
+    "annotations": [
+      {
+        "page": 0,
+        "kind": "remove",
+        "field": "Apoderada",
+        "value": "Arlet Blasco Roig",
+        "rect": [
+          0.35126050420168065,
+          0.13076009319966875,
+          0.5059293859145221,
+          0.15034203971083543
+        ]
+      },
+      {
+        "page": 0,
+        "kind": "remove",
+        "field": "NIF",
+        "value": "87654321X",
+        "rect": [
+          0.35126050420168065,
+          0.1806413374151017,
+          0.4544201249835872,
+          0.20022327486522973
+        ]
+      },
+      {
+        "page": 0,
+        "kind": "remove",
+        "field": "CSV",
+        "value": "POD7-M3S9-B28H-W4K8",
+        "rect": [
+          0.35126050420168065,
+          0.230522572569496,
+          0.5843629981289391,
+          0.250104510019624
+        ]
+      },
+      {
+        "page": 0,
+        "kind": "keep",
+        "field": "Actuación",
+        "value": "Representación tributaria",
+        "rect": [
+          0.35126050420168065,
+          0.2804038077238903,
+          0.576557935185793,
+          0.2999857451740183
+        ]
+      },
+      {
+        "page": 0,
+        "kind": "keep",
+        "field": "Vigencia",
+        "value": "Hasta revocación expresa",
+        "rect": [
+          0.35126050420168065,
+          0.3302850428782846,
+          0.5844033121060924,
+          0.3498669984504899
+        ]
+      },
+      {
+        "page": 0,
+        "kind": "remove",
+        "field": "QR de expediente",
+        "value": "",
+        "rect": [
+          0.7226890756302521,
+          0.42399049881235157,
+          0.8907563025210085,
+          0.5427553444180523
+        ]
+      },
+      {
+        "page": 0,
+        "kind": "remove",
+        "field": "Firma simulada",
+        "value": "",
+        "rect": [
+          0.11092436974789915,
+          0.47149643705463185,
+          0.33613445378151263,
+          0.5510688836104513
+        ]
+      }
+    ]
+  },
+  {
+    "file": "11-certificado-bilingue.pdf",
+    "title": "Certificado laboral bilingüe con acentos",
+    "pages": 1,
+    "layout": [
+      "columnas"
+    ],
+    "sha256": "0befc6c426dc33762dac6c4b942b2e1d61e312aef8b13c56817c489d51641193",
+    "annotations": [
+      {
+        "page": 0,
+        "kind": "remove",
+        "field": "Persona / Employee",
+        "value": "Joana Lluïsa Méndez",
+        "rect": [
+          0.08907563025210084,
+          0.15213777446973353,
+          0.28077305385044643,
+          0.17171971191986157
+        ]
+      },
+      {
+        "page": 0,
+        "kind": "remove",
+        "field": "ID document",
+        "value": "X1234567L",
+        "rect": [
+          0.519327731092437,
+          0.15213777446973353,
+          0.6224873518743435,
+          0.17171971191986157
+        ]
+      },
+      {
+        "page": 0,
+        "kind": "remove",
+        "field": "Private email",
+        "value": "personnel@example.invalid",
+        "rect": [
+          0.08907563025210084,
+          0.20201900962412783,
+          0.3370823451450893,
+          0.22160094707425587
+        ]
+      },
+      {
+        "page": 0,
+        "kind": "keep",
+        "field": "Department",
+        "value": "Administració i finances",
+        "rect": [
+          0.519327731092437,
+          0.20201900962412783,
+          0.7311529079405199,
+          0.22160094707425587
+        ]
+      },
+      {
+        "page": 0,
+        "kind": "keep",
+        "field": "Employment status",
+        "value": "Contracte indefinit",
+        "rect": [
+          0.08907563025210084,
+          0.25190024477852213,
+          0.2516100458738183,
+          0.27148218222865017
+        ]
+      },
+      {
+        "page": 0,
+        "kind": "keep",
+        "field": "Issued on",
+        "value": "03/12/2026",
+        "rect": [
+          0.519327731092437,
+          0.25190024477852213,
+          0.6202486951811975,
+          0.27148218222865017
+        ]
+      }
+    ]
+  },
+  {
+    "file": "12-gastos-adjuntos.pdf",
+    "title": "Justificante de gastos con metadatos y adjunto",
+    "pages": 1,
+    "layout": [
+      "adjunto"
+    ],
+    "sha256": "2d7507a573bb67dd5abe50d030351f0f2111ac8ebb9339ae029a1eba0f88847f",
+    "annotations": [
+      {
+        "page": 0,
+        "kind": "remove",
+        "field": "Solicitante",
+        "value": "Nil Sotelo Mas",
+        "rect": [
+          0.35126050420168065,
+          0.13076009319966875,
+          0.4812638483127626,
+          0.15034203971083543
+        ]
+      },
+      {
+        "page": 0,
+        "kind": "remove",
+        "field": "DNI",
+        "value": "12345678Z",
+        "rect": [
+          0.35126050420168065,
+          0.1806413374151017,
+          0.45329071814272587,
+          0.20022327486522973
+        ]
+      },
+      {
+        "page": 0,
+        "kind": "remove",
+        "field": "Correo",
+        "value": "reembolso@example.invalid",
+        "rect": [
+          0.35126050420168065,
+          0.230522572569496,
+          0.6048537310431985,
+          0.250104510019624
+        ]
+      },
+      {
+        "page": 0,
+        "kind": "keep",
+        "field": "Concepto",
+        "value": "Gastos de desplazamiento",
+        "rect": [
+          0.35126050420168065,
+          0.2804038077238903,
+          0.5900301893218225,
+          0.2999857451740183
+        ]
+      },
+      {
+        "page": 0,
+        "kind": "keep",
+        "field": "Total",
+        "value": "182,30 EUR",
+        "rect": [
+          0.35126050420168065,
+          0.3302850428782846,
+          0.4611159380744485,
+          0.3498669984504899
+        ]
+      }
+    ]
+  },
+  {
+    "file": "13-aeat-modelo-145.pdf",
+    "title": "Modelo 145 en blanco",
+    "pages": 2,
+    "layout": [
+      "official-blank"
+    ],
+    "sha256": "2061c0035b2ce7a4bd25dd7727798ed3754c6902306eac783112aa2824af5667",
+    "source_url": "https://sede.agenciatributaria.gob.es/static_files/Sede/Procedimiento_ayuda/G603/mod145_es_es.pdf",
+    "annotations": []
+  },
+  {
+    "file": "14-seguridad-social-ta1.pdf",
+    "title": "Modelo TA.1 en blanco",
+    "pages": 4,
+    "layout": [
+      "official-blank"
+    ],
+    "sha256": "7b017684a081ef9cd1155455456ddeff4e93a87b3544ad3a12862296dd227944",
+    "source_url": "https://www.seg-social.es/wps/wcm/connect/wss/74de4056-76f1-49aa-ae39-f24385bc8989/TA.1%2BCastellano%2BEditable%2B08-07-2024.pdf?MOD=AJPERES",
+    "annotations": []
+  }
+]

@@ -47,6 +47,8 @@ PUBLIC_PHRASES = re.compile(r"|".join([
     r"\bDELEGACION\s+(?:ESPECIAL\s+)?DE\s+(?:ECONOMIA|HACIENDA)\b",
     r"\b(?:DELEGACION[^\n]{0,80}|JEFE[^\n]{0,80})\n[ \t]*(?P<department>GESTION\s+TRIBUTARIA)\b",
     r"\bDATOS\s+DE\s+VALORACION\b",
+    r"\bTRAMITE\s+APORTACION\s+DE\s+DOCUMENTACION\b",
+    r"\bCLAUSULA[ \t]+(?:PRIMERA|SEGUNDA|TERCERA|CUARTA|QUINTA|SEXTA|SEPTIMA|OCTAVA|NOVENA|DECIMA)\b",
     r"\bPORCENTAJE\s*\(%\)",
     r"\bCOEFICIENTE:\s*DE\s+COORDINACION\b",
     r"\bE\.\s*SUPERFICIE\s+DISTINTA\s+A\s+LA\s+MINIMA\b",

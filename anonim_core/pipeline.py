@@ -69,7 +69,8 @@ def add_suggestions(pages, predictions):
             if key not in groups:
                 counts[category] = counts.get(category, 0) + 1
                 groups[key] = f"{category}_{counts[category]}"
-            suggestion.update(id=secrets.token_urlsafe(9), selected=True, label=groups[key])
+            suggestion.setdefault("selected", True)
+            suggestion.update(id=secrets.token_urlsafe(9), label=groups[key])
         page.update(regions=suggestions, reviewed=False, ocr_reviewed=False, revision=0, viewed=False)
     return add_repeats(pages)
 
